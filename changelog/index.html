@@ -1,0 +1,273 @@
+<!DOCTYPE html><html class="site" lang="en" data-lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><title>SpotShot patch notes</title><meta name="description" content="Every SpotShot release and what it changed, newest first."><link rel="canonical" href="https://spotshot.gg/changelog/"><link rel="alternate" hreflang="en" href="https://spotshot.gg/changelog/"><link rel="alternate" hreflang="ru" href="https://spotshot.gg/ru/changelog/"><link rel="alternate" hreflang="x-default" href="https://spotshot.gg/changelog/"><meta name="theme-color" content="#0f0f10" data-theme-color><link rel="icon" href="/favicon.svg" type="image/svg+xml" data-favicon=".svg"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" data-favicon="-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="alternate" type="application/rss+xml" title="SpotShot patch notes" href="/changelog.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="SpotShot"><meta property="og:title" content="SpotShot patch notes"><meta property="og:description" content="Every SpotShot release and what it changed, newest first."><meta property="og:url" content="https://spotshot.gg/changelog/"><meta property="og:image" content="https://spotshot.gg/og-3-en.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SpotShot. Save the spot now, study it later. Free. Offline. No account."><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SpotShot patch notes"><meta name="twitter:description" content="Every SpotShot release and what it changed, newest first."><meta name="twitter:image" content="https://spotshot.gg/og-3-en.png"><meta name="twitter:image:alt" content="SpotShot. Save the spot now, study it later. Free. Offline. No account."><!-- Runs before first paint, so the page never flashes in the wrong colours:
+         the theme (the system's, until the visitor picks one in the header's gear), the tab
+         icon to match it, and a first-time visitor whose browser is Russian sent to the
+         Russian page. --><script>(function(){const lang = "en";
+
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var get = function (k) {
+          try { return localStorage.getItem(k); } catch (e) { return null; }
+        };
+        // The black-and-white preview is gone; forget a browser's choice of it.
+        try {
+          localStorage.removeItem('spotshot.scheme');
+          localStorage.removeItem('spotshot.compare');
+        } catch (e) {}
+        var light = window.matchMedia('(prefers-color-scheme: light)');
+        var apply = function () {
+          var saved = get('spotshot.theme');
+          var choice = saved === 'light' || saved === 'dark' ? saved : light.matches ? 'light' : 'dark';
+          root.dataset.themeChoice = choice;
+          root.dataset.theme = choice;
+          var meta = document.querySelector('meta[data-theme-color]');
+          if (meta) meta.setAttribute('content', choice === 'light' ? '#eceef1' : '#0f0f10');
+          // The tab icon in the same theme as the page, not the browser's.
+          document.querySelectorAll('link[data-favicon]').forEach(function (l) {
+            l.href = '/favicon-' + root.dataset.theme + l.getAttribute('data-favicon');
+          });
+        };
+        apply();
+        window.__spotshotApplyTheme = apply;
+        // Without a choice of the visitor's own, the page follows the system as it changes.
+        if (light.addEventListener) light.addEventListener('change', apply);
+
+        var saved = get('spotshot.lang');
+        var wants = (navigator.languages || [navigator.language || '']).some(function (l) {
+          return /^ru\b/i.test(l);
+        });
+        if (lang === 'en' && !saved && wants && !/[?&]lang=en\b/.test(location.search)) {
+          location.replace('/ru' + location.pathname + location.search + location.hash);
+        }
+      })();
+    })();</script><link rel="stylesheet" href="/_astro/Base.C8Rct61h.css"><style>html.site{--lamp-y:300px}.site .top{padding-top:clamp(44px,5.6vw,84px)}.site .sub{padding-top:clamp(56px,7vw,104px)}.site .last{padding-bottom:clamp(104px,12vw,184px)}.pill{font:600 12px/1.2 var(--font-text);color:var(--beta);border-radius:10px;padding:3px 9px 4px;box-shadow:inset 0 0 0 1px}.site .cl{grid-template-columns:minmax(250px,min-content) minmax(0,1fr);align-items:start;gap:clamp(32px,6vw,96px);padding-top:clamp(44px,5.6vw,84px);display:grid}.side{position:sticky;top:96px}.site .side h1{margin-bottom:28px;font-size:clamp(34px,3.3vw,46px);line-height:1.08}.side .when{color:var(--ink3);margin:-16px 0 28px;font-size:14px}.side .rail{display:grid;position:static}.rail a{border-top:1px solid var(--line);color:var(--ink2);justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;transition:color .15s;display:flex}.rail a:last-child{border-bottom:1px solid var(--line)}.rail a:hover,.rail a[aria-current]{color:var(--ink)}.rail a[aria-current]{font-weight:600}.rail small,.rail time{color:var(--ink3);font-variant-numeric:tabular-nums;font-size:13px;font-weight:400}.rail a[hidden]{display:none}@media (width<=980px){.site .cl{grid-template-columns:minmax(0,1fr);gap:18px}.site .side h1{margin-bottom:0;font-size:clamp(36px,9vw,48px)}html.site[lang=ru] .side h1{font-size:min(48px,8.6vw)}.side .when{margin:10px 0 0}.side{display:contents}.side .rail{z-index:6;margin:0 calc(-1 * var(--pad));padding:10px var(--pad);scrollbar-width:none;gap:8px;transition:background-color .2s,box-shadow .2s;display:flex;position:sticky;top:68px;overflow-x:auto}.side .rail.held{background:var(--bar);backdrop-filter:blur(14px)saturate(1.3);box-shadow:0 1px 0 var(--line)}.side .rail::-webkit-scrollbar{display:none}.rail a,.rail a:last-child{background:rgb(var(--tint) / .07);white-space:nowrap;border:0;border-radius:20px;flex:none;align-items:center;min-height:40px;padding:0 15px;font-size:14.5px}.rail a[aria-current]{background:rgb(var(--tint) / .18)}.rail small,.rail time{display:none}}@media (width<=720px){.side .rail{top:60px}}.legal{max-width:720px}.legal>.lead{margin:0 0 8px;line-height:1.45}.site .legal h2{letter-spacing:0;margin:44px 0 12px;scroll-margin-top:8px;font-size:clamp(21px,2vw,26px);line-height:1.2}.legal p,.legal li{color:var(--ink2);margin-bottom:14px;line-height:1.6}.legal ul{margin:1em 0;padding-left:22px;list-style:outside}.legal a{color:var(--ink);text-decoration:underline;text-decoration-color:rgb(var(--tint) / .32);text-underline-offset:4px}.legal a:hover{text-decoration-color:var(--accent)}@media (pointer:coarse){.rail a,.rail a:last-child{min-height:44px}}
+.rel{scroll-margin-top:8px}.rel+.rel{border-top:1px solid var(--line);margin-top:clamp(56px,7vw,96px);padding-top:clamp(56px,7vw,96px);scroll-margin-top:calc(8px - clamp(56px,7vw,96px))}.rel header{align-items:center;gap:14px;display:flex}.rel header time{color:var(--ink3);margin-left:auto;font-size:15px}.rel .untranslated{color:var(--ink3);margin-top:18px;font-size:15px}.grp{grid-template-columns:110px minmax(0,1fr);gap:8px 28px;margin-top:30px;display:grid}.site .grp h3{font:600 15px/1.4 var(--font-text);color:var(--ink3);padding-top:10px}.prose>p{color:var(--ink);padding-top:6px;font-size:clamp(17px,1.5vw,20px);line-height:1.45}.prose ul{margin:0;padding:0;list-style:none}.prose>ul>li{color:var(--ink2);padding:10px 0;line-height:1.5}.prose>ul>li+li{border-top:1px solid var(--line)}.prose li ul{margin:8px 0 2px;padding-left:20px;list-style:outside}.prose li li{color:var(--ink3);padding:3px 0}.prose a{color:var(--ink);text-decoration:underline;text-decoration-color:rgb(var(--tint) / .32);text-underline-offset:4px}@media (width<=720px){.grp{grid-template-columns:minmax(0,1fr)}.site .grp h3{padding-top:0}}
+</style><script type="module" src="/_astro/page.B3sWyS9n.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="hd first show-dl" id="hd" data-header><div class="wrap"><a class="brand" href="/" aria-label="SpotShot home"><svg class="app-mark mark" viewBox="0 0 1024 1024" aria-hidden="true" fill="none"><rect x="5" y="5" width="1014" height="1014" rx="64" fill="var(--logo-tile)"></rect><g stroke="var(--logo-ink)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"><path d="M102 234V117h117M805 117h117v117M102 789v117h117M805 906h117V789"></path></g><ellipse cx="512" cy="512" rx="433" ry="235" fill="var(--logo-ink)"></ellipse></svg>SpotShot<sup class="beta">beta</sup></a><nav id="nav" aria-label="Main"><a href="/features/">More features</a><a href="/#safety">Safety</a><a href="/faq/">FAQ</a><a href="/changelog/" aria-current="page">Patch notes</a><a href="https://discord.gg/jgjeKYsAnS" target="_blank" rel="noopener">Discord</a><a class="m-dl" href="/download/?start" data-download>Download</a><span class="prefs" id="prefs" data-prefs><button class="gear" id="gear" type="button" aria-label="Language and theme" title="Language and theme" aria-expanded="false" aria-controls="pop" data-gear><span class="glabel">Language and theme</span><i class="ic"><svg viewBox="0 0 20 20" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.91 7.38A8.5 8.5 0 0 1 3.7 4.3a.5.5 0 0 1 .54-.13l1.92.68a1 1 0 0 0 1.32-.76l.36-2a.5.5 0 0 1 .4-.4 9 9 0 0 1 3.55 0q.32.08.38.4l.37 2a1 1 0 0 0 1.32.76l1.92-.68a.5.5 0 0 1 .54.13 8.5 8.5 0 0 1 1.78 3.08q.08.31-.15.54l-1.56 1.32a1 1 0 0 0 0 1.52l1.56 1.32a.5.5 0 0 1 .15.54 8.5 8.5 0 0 1-1.78 3.08.5.5 0 0 1-.54.13l-1.92-.68a1 1 0 0 0-1.32.76l-.37 2a.5.5 0 0 1-.38.4 8.5 8.5 0 0 1-3.56 0 .5.5 0 0 1-.39-.4l-.36-2a1 1 0 0 0-1.32-.76l-1.92.68a.5.5 0 0 1-.54-.13 8.5 8.5 0 0 1-1.78-3.08.5.5 0 0 1 .15-.54l1.56-1.32a1 1 0 0 0 0-1.52L2.06 7.92a.5.5 0 0 1-.15-.54m1.06 0 1.3 1.1a2 2 0 0 1 0 3.04l-1.3 1.1q.45 1.19 1.25 2.16l1.6-.58a2 2 0 0 1 2.63 1.53l.3 1.67a8 8 0 0 0 2.5 0l.3-1.67a2 2 0 0 1 2.64-1.53l1.6.58a8 8 0 0 0 1.24-2.16l-1.3-1.1a2 2 0 0 1 0-3.04l1.3-1.1a8 8 0 0 0-1.25-2.16l-1.6.58a2 2 0 0 1-2.63-1.53l-.3-1.67a8 8 0 0 0-2.5 0l-.3 1.67A2 2 0 0 1 5.81 5.8l-1.6-.58a8 8 0 0 0-1.24 2.16M7.5 10a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0m1 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0"/></svg></i></button><span class="pop" id="pop"><span class="prow">Language<span class="seg2" role="group" aria-label="Language"><a href="/changelog/" hreflang="en" lang="en" aria-current="true" data-set-lang="en">English</a><a href="/ru/changelog/" hreflang="ru" lang="ru" data-set-lang="ru">Русский</a></span></span><span class="prow">Theme<span class="seg2" role="group" aria-label="Theme"><button type="button" data-set-theme="light" aria-pressed="false">Light</button><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button></span></span></span></span></nav><a href="/download/?start" class="cbtn s dl" data-download>Download</a><button class="menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-menu><i class="ic"><svg viewBox="0 0 20 20" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 4.5c0-.28.22-.5.5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 5c0-.28.22-.5.5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m.5 4.5a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></i></button></div></header><main id="main"><section class="wrap cl"><div class="side"><h1>Patch notes</h1><nav class="rail" aria-label="Versions"><a href="#v1.0.6"><span>1.0.6</span><time datetime="2026-12-10T02:27:54Z">10 Dec 2026</time></a><a href="#v1.0.5"><span>1.0.5</span><time datetime="2026-11-20T02:20:50Z">20 Nov 2026</time></a><a href="#v1.0.4"><span>1.0.4</span><time datetime="2026-11-11T07:50:39Z">11 Nov 2026</time></a><a href="#v1.0.3"><span>1.0.3</span><time datetime="2026-11-01T00:23:31Z">1 Nov 2026</time></a><a href="#v1.0.2"><span>1.0.2</span><time datetime="2026-10-22T04:54:28Z">22 Oct 2026</time></a><a href="#v1.0.1"><span>1.0.1</span><time datetime="2026-10-08T23:56:26Z">8 Oct 2026</time></a><a href="#v1.0.0"><span>1.0.0</span><time datetime="2026-10-01T02:41:11Z">1 Oct 2026</time></a></nav></div><div><article class="rel" id="v1.0.6"><header><h2>1.0.6</h2><span class="pill">Latest</span><time datetime="2026-12-10T02:27:54Z">10 Dec 2026</time></header><div><div class="grp"><h3>Overview</h3><div class="prose"><p>Export to GTO Wizard, G-factors in BB, a To check list, a new website and more accurate reading of spots in every room.</p>
+</div></div><div class="grp"><h3>New</h3><div class="prose"><ul>
+<li>Export to GTO Wizard: a new button on the spot page sets the spot up in Custom Solutions for you.<ul>
+<li>SpotShot fills in the hand setup and the tournament structure, and you start the solve yourself.</li>
+<li>Once the sim is solved, SpotShot links it to the spot automatically.</li>
+<li>To link an existing sim, copy its URL from the browser and paste it into the spot with Ctrl+V.</li>
+<li>Generate presentation then makes a presentation from the sim, with its ranges and bubble factors.</li>
+</ul>
+</li>
+<li>To check: a new library view with the spots where SpotShot is not sure of a detail it read.<ul>
+<li>A notice in the spot view shows the spot&#39;s details that are missing or need correcting.</li>
+<li>Confirm a detail if it is right, or correct it if it is not.</li>
+<li>Archive all packs these spots into one archive. Send it to us on Discord to help improve the reading.</li>
+</ul>
+</li>
+<li>G-factors: a new table for presentations that shows the risk premium in big blinds.</li>
+<li>HRC range pictures can be taken in the view you choose: strategy grid, EV or EV difference.</li>
+</ul>
+</div></div><div class="grp"><h3>Changed</h3><div class="prose"><ul>
+<li>Website: spotshot.gg has a new design and new pages on presentations, HRC and GTO Wizard export.</li>
+<li>Tiger Gaming has been removed because the brand has closed. Spots already captured there stay in your library.</li>
+<li>The effective stack no longer includes the ante, in the library and in presentations.</li>
+<li>A table captured without its lobby is now exported as ChipEV in every room.</li>
+<li>GGPoker PKO: the average bounty that HRC needs is now taken from the lobby&#39;s Players tab.</li>
+<li>Classic position names now give every seat its own name (UTG, UTG1, MP1, MP2, MP3, CO).</li>
+<li>Import from PokerCraft and CoinPoker supports a larger variety of screenshots.</li>
+<li>Triton spots now come with an estimated prize table.</li>
+<li>A final table that was not recognised can now be marked by hand.</li>
+<li>Text in SpotShot can now be made larger in Settings.</li>
+<li>The spot pane can now be resized, up to the whole window.</li>
+</ul>
+</div></div><div class="grp"><h3>Fixed</h3><div class="prose"><ul>
+<li>Red Star: tables with a custom theme or the one-colour deck and split lobby figures are read correctly.</li>
+<li>PokerStars: places paid, cents in prizes and 75% Progressive KO bounties are read correctly, also on eight-handed tables.</li>
+<li>partypoker: the prize pool, the places paid and the players left are now read from the lobby and the table.</li>
+<li>CoinPoker: a lobby imported without its table, long prize lists and the bounty list are read in full.</li>
+<li>ACR: a prize list spread over several pages is joined into one list.</li>
+<li>GGPoker screenshots: postflop hands from the client and badly cropped screenshots no longer break the analysis.</li>
+<li>Winamax: the lobby now opens during a capture on screens set to 100% scaling.</li>
+<li>Stream replays: GGMillion$ frames are read far more reliably, and a final table is recognised as one.</li>
+<li>Day 1 flights are recognised in every room, including flights named by a letter and GGPoker&#39;s Stage 1.</li>
+<li>Day 1 flights where a set number of players goes through now get the right tournament structure.</li>
+<li>Ocean KO: more icons are told apart, and a player with an unread icon gets the most likely bounty.</li>
+<li>Players sitting out now count towards the table size, and one who paid the ante stays in the hand.</li>
+<li>Stacks, bets and all-ins are misread less often.</li>
+<li>A prize list that cannot be read in full is cut short instead of being filled with wrong figures.</li>
+<li>Other small fixes in the library, the export and recognition.</li>
+</ul>
+</div></div></div></article><article class="rel" id="v1.0.5"><header><h2>1.0.5</h2><time datetime="2026-11-20T02:20:50Z">20 Nov 2026</time></header><div><div class="grp"><h3>Overview</h3><div class="prose"><p>Ocean KO bounties in dollars, Day 1 flights with estimated payouts, CoinPoker mystery bounties and presentations as images.</p>
+</div></div><div class="grp"><h3>New</h3><div class="prose"><ul>
+<li>Ocean KO on GGPoker: SpotShot reads each player&#39;s sea-creature icon and converts it into an estimated knockout in dollars.</li>
+<li>Players listed in the lobby&#39;s Players tab get their exact Ocean KO bounty instead of an estimate.</li>
+<li>Day 1 flights on GGPoker and CoinPoker have no prize list yet, so SpotShot estimates the prize pool and payouts.</li>
+<li>CoinPoker mystery bounties: SpotShot opens the mystery bounty list on the table and reads the bounties left in it.</li>
+<li>A presentation can be saved as a 4K image or copied, to send it straight to a chat.</li>
+<li>Make this player the hero on the spot page lets you choose whose spot to study.</li>
+<li>Paste prizes: a prize list copied from a website can be pasted into a spot or straight into the library.</li>
+</ul>
+</div></div><div class="grp"><h3>Changed</h3><div class="prose"><ul>
+<li>Anonymous mode now also hides the nicknames in a lobby&#39;s players list.</li>
+<li>Ranges from HRC now follow the order of the hand&#39;s branches, and a locked range shows a lock mark.</li>
+<li>Optimization: windows no longer flash black, Settings opens faster, and the library stays smooth with thousands of spots.</li>
+<li>Import supports more sources, including KaliPoker stream replays and Triton Poker.</li>
+<li>A range screenshot in a presentation can now be retaken from HRC.</li>
+<li>Two presentations can now be open at once, each in its own window.</li>
+<li>Position names can be switched between classic and numbered in Settings.</li>
+</ul>
+</div></div><div class="grp"><h3>Fixed</h3><div class="prose"><ul>
+<li>Hand screenshots from PokerCraft and the GGPoker client are recognised far more reliably.</li>
+<li>GGMillion$ screenshots taken from 720p videos are now recognised.</li>
+<li>CoinPoker and PokerDom lobbies are found and captured more reliably.</li>
+<li>Analysing a screenshot no longer closes SpotShot.</li>
+<li>Other small fixes in the library, presentations and recognition.</li>
+</ul>
+</div></div></div></article><article class="rel" id="v1.0.4"><header><h2>1.0.4</h2><time datetime="2026-11-11T07:50:39Z">11 Nov 2026</time></header><div><div class="grp"><h3>Overview</h3><div class="prose"><p>A cleaner interface, a drawn table for replays, one-click Reanalyse, reworked notes and more reliable reading of PokerCraft hands.</p>
+</div></div><div class="grp"><h3>New</h3><div class="prose"><ul>
+<li>Drawn table for replays: for PokerCraft and replayer spots, SpotShot draws a clean table from Hero&#39;s seat for the presentation.</li>
+<li>Reanalyse analyses a spot again in one click, or several at once. Notes, tags and solved models are kept.</li>
+<li>Any detail that was read wrongly can now be changed, from Hero&#39;s hole cards to the tournament stage.</li>
+<li>Anonymity in one click: three icons switch between Names shown, Hero name hidden and All names hidden.</li>
+<li>All key decisions in a spot: a presentation now gets the ranges for every decision up to Hero&#39;s.</li>
+<li>Reworked notes:<ul>
+<li>Ctrl+Z undoes any action in the notes, in order, and Ctrl+Y redoes it.</li>
+<li>While you drag a section, a blue line shows exactly where it will land.</li>
+<li>Whole sections can be selected, deleted, copied and pasted, also between spots.</li>
+<li>Range cards can be dragged and resized, and a double click crops a range.</li>
+</ul>
+</li>
+</ul>
+</div></div><div class="grp"><h3>Changed</h3><div class="prose"><ul>
+<li>Smart templates: the table, the slots and Bubble factors are sized automatically, so the presentation fills the whole page.</li>
+<li>Each range&#39;s title now shows what action the player is responding to, and Hero&#39;s decision comes last.</li>
+<li>Putting HRC ranges into a presentation is now about twice as fast.</li>
+<li>The grid view now fits two cards per row, each with the effective stack, stage, buy-in and date.</li>
+<li>Improved security: updates are checked before they are opened, and imported archives are checked more strictly.</li>
+<li>Import is simpler: one button for every kind of file, and screenshots can be dragged or pasted in.</li>
+<li>Solved HRC models saved as .hrcv are now supported.</li>
+<li>The presentation editor can now be zoomed, and slot titles can be resized.</li>
+<li>The full-size view can show a capture in a light or dark theme.</li>
+<li>The library list now shows Hero&#39;s hole cards next to each spot.</li>
+<li>Captures in Late reg and the Late stage now also show the share of the field left.</li>
+</ul>
+</div></div><div class="grp"><h3>Fixed</h3><div class="prose"><ul>
+<li>Export to HRC now sets the model in HRC by itself and asks for anything missing before HRC opens.</li>
+<li>Hand screenshots from PokerCraft and the replayer are recognised far more reliably, also when compressed by messengers.</li>
+<li>GGPoker: tournaments like Day 2, lobbies in Russian and prizes with added seats or tickets are read correctly.</li>
+<li>CoinPoker: SpotShot finds the lobby even when the table&#39;s title does not name the tournament.</li>
+<li>Tournament names are now kept in full, and ACR no longer loses its guarantee.</li>
+<li>The ante is now counted per player, and the bounties of knocked-out players are worked out correctly.</li>
+<li>A PokerStars dealer button under a badge, bets of folded players and ACR player names are read correctly.</li>
+<li>Fixed a rare crash during analysis or import.</li>
+<li>Other small fixes in the library and presentations.</li>
+</ul>
+</div></div></div></article><article class="rel" id="v1.0.3"><header><h2>1.0.3</h2><time datetime="2026-11-01T00:23:31Z">1 Nov 2026</time></header><div><div class="grp"><h3>Overview</h3><div class="prose"><p>One-click presentations from your HRC trees, manual spot correction and import of spots from GGMillion$ streams.</p>
+</div></div><div class="grp"><h3>New</h3><div class="prose"><ul>
+<li>Presentations in one click: pick an HRC tree saved to a spot and press Create presentation.<ul>
+<li>Its ranges and bubble factors are packaged nicely in a PDF presentation.</li>
+<li>SpotShot goes deep into the tree to get all required ranges.</li>
+<li>Each new presentation picks its layout from the spot&#39;s action.</li>
+<li>Spot-specific pay jumps sit under the table along with bubble factors.</li>
+</ul>
+</li>
+<li>Fix a misread spot in seconds: right-click a seat or use the pencil to change a position, stack or bounty.</li>
+<li>The tournament info and the payouts can be corrected by hand in the library spot view.</li>
+<li>Spot import now supports screenshots from English and Russian GGMillion$ livestreams.</li>
+</ul>
+</div></div><div class="grp"><h3>Changed</h3><div class="prose"><ul>
+<li>ITM, Bubble and FT are now the spot&#39;s stage instead of tags.</li>
+<li>Screenshots can be pasted into the library, and a table spot can be combined with a structure only spot.</li>
+<li>The full-size view now lets you go through spots with the arrows and keep or delete each one.</li>
+<li>Spot archives can now be dropped on the library to import them.</li>
+<li>Export to HRC now asks for tournament details that are missing after an import.</li>
+</ul>
+</div></div><div class="grp"><h3>Fixed</h3><div class="prose"><ul>
+<li>Screenshots from the GGPoker client and PokerCraft captures can now be matched with one another.</li>
+<li>Bounties are now read from PokerCraft hand pictures.</li>
+<li>PokerOK screenshots in Russian, GGPoker lobbies and ACR tables are read more reliably.</li>
+<li>CoinPoker lobbies are accepted again after the recent CoinPoker update.</li>
+<li>PokerDom tables are no longer captured black.</li>
+<li>Anonymous mode no longer covers the tournament info on the table.</li>
+<li>Many smaller fixes in the library and presentations.</li>
+</ul>
+</div></div></div></article><article class="rel" id="v1.0.2"><header><h2>1.0.2</h2><time datetime="2026-10-22T04:54:28Z">22 Oct 2026</time></header><div><div class="grp"><h3>Overview</h3><div class="prose"><p>Export to HRC, screenshot import for every room, GGPoker through your own screenshots and a new look.</p>
+</div></div><div class="grp"><h3>New</h3><div class="prose"><ul>
+<li>Export to HRC: one button sends a spot to HoldemResources Calculator and sets up its tree for you.<ul>
+<li>Open in HRC loads the tree once the solved hand is attached to the spot.</li>
+<li>HRC trees saved under the spot&#39;s Capture id are attached to the spot automatically, several per spot.</li>
+<li>In mystery bounty tournaments, the average mystery bounty is calculated and used as the knockout in HRC.</li>
+<li>With &quot;Do not move HRC files to the library&quot;, HRC files stay where they are and are linked from there.</li>
+</ul>
+</li>
+<li>Import your own screenshots in every room: choose files or a folder, or drop them on either window.<ul>
+<li>SpotShot recognises the room of each screenshot and matches each table to its lobby automatically.</li>
+<li>Choose a single folder, and SpotShot checks it for new screenshots on every startup.</li>
+<li>A table screenshot alone gives the hand setup, and a lobby alone becomes a Structure only spot.</li>
+</ul>
+</li>
+<li>A new look for the main window, the library and the spot windows, with custom theme settings.</li>
+<li>Every spot now shows its tournament stage, from Late reg to FT, and you can filter and search by it.</li>
+</ul>
+</div></div><div class="grp"><h3>Changed</h3><div class="prose"><ul>
+<li>GGPoker: SpotShot no longer interacts with GG Network clients (GGPoker, PokerOK, Natural8).<ul>
+<li>For GG spots, take your own table and lobby screenshots or save them from PokerCraft, and import them.</li>
+<li>SpotShot can stay open beside a GG client and keeps working with your other rooms.</li>
+<li>A step-by-step guide is at spotshot.gg/ggpoker</li>
+</ul>
+</li>
+<li>SpotShot starts and runs much faster and uses much less memory.</li>
+<li>An open that leaves less than half the stack behind is now named &quot;RFI Ai&quot;.</li>
+<li>A capture taken after your own raise is now named for the spot you faced.</li>
+<li>Each new update is now verified more strictly.</li>
+<li>Tags and folders can now have their own colours.</li>
+<li>A table or lobby that was matched incorrectly can now be replaced by hand.</li>
+</ul>
+</div></div><div class="grp"><h3>Fixed</h3><div class="prose"><ul>
+<li>A HUD covering the lobby button no longer stops the lobby capture.</li>
+<li>Winamax: another table of the same tournament is no longer captured as the lobby.</li>
+<li>ACR: the bounty badges on every seat are read, and a sideways prize list is captured to its last column.</li>
+<li>PokerStars: anonymous mode covers names more precisely.</li>
+<li>Hand reading improved in every room: hero&#39;s cards, bets, all-ins and short-handed tables.</li>
+<li>The library no longer slows down after zooming a capture.</li>
+<li>Fixed a connection issue on networks that use IPv6.</li>
+<li>GGPoker Ocean KO: everything is read except the knockouts.</li>
+<li>Many other small fixes in the interface, the capture and the hand reading.</li>
+</ul>
+</div></div></div></article><article class="rel" id="v1.0.1"><header><h2>1.0.1</h2><time datetime="2026-10-08T23:56:26Z">8 Oct 2026</time></header><div><div class="grp"><h3>Overview</h3><div class="prose"><p>Capture with mouse buttons, a tour for new users, new presentation layouts and better hand reading in every room.</p>
+</div></div><div class="grp"><h3>New</h3><div class="prose"><ul>
+<li>Captures can now be taken with mouse buttons.</li>
+<li>Getting started and a library tour guide new users through SpotShot.</li>
+<li>Presentations have new layouts.</li>
+</ul>
+</div></div><div class="grp"><h3>Changed</h3><div class="prose"><ul>
+<li>The sidebar sections and the Raw captures queue have been reworked.</li>
+<li>Revisit is now called Solving: the section for spots that are queued in HRC.</li>
+<li>Deleting spots from the library now asks you to confirm.</li>
+<li>A new install starts in Russian automatically on a Windows set to Russian.</li>
+<li>A spot&#39;s captures can now be zoomed and dragged.</li>
+</ul>
+</div></div><div class="grp"><h3>Fixed</h3><div class="prose"><ul>
+<li>Hand reading improved in every room.</li>
+<li>Winamax capture detection improved, including stacks, the action and the prize list.</li>
+<li>Winamax Space KO: everything is read except the knockouts.</li>
+<li>Chico (Tiger Gaming, Bet Online, Sports Betting): captures fixed, including prizes, stacks and bounties.</li>
+<li>PokerDom: the tournament lobby now opens even when the first try fails.</li>
+<li>GGPoker in Russian and tournaments in yuan are read correctly.</li>
+<li>Tournament structures, knockout bounties and chips in play are read more reliably.</li>
+<li>Anonymous mode hides names more reliably.</li>
+<li>Many other smaller fixes.</li>
+</ul>
+</div></div></div></article><article class="rel" id="v1.0.0"><header><h2>1.0.0</h2><time datetime="2026-10-01T02:41:11Z">1 Oct 2026</time></header><div><div class="grp"><h3>Overview</h3><div class="prose"><p>The first official release of SpotShot: screenshots, hand setups and tournament structures, with a spot library for your ICM spots on Windows.</p>
+</div></div><div class="grp"><h3>New</h3><div class="prose"><ul>
+<li>One key, the whole spot: the table and the lobby with its payouts are saved as one capture.</li>
+<li>After your session, every capture becomes a hand setup for HRC and GTO Wizard and a tournament structure for HRC.</li>
+<li>Player knockouts in BB, total chips in play and the average mystery bounty are calculated automatically.</li>
+<li>Anonymous mode hides your name and other players&#39; names on the capture.</li>
+<li>A spot library: every spot is described and sorted, and found by position, stack, stage, hole cards, room or tag.<ul>
+<li>Each spot has notes and a one-page PDF presentation editor.</li>
+<li>A spot, a search or the whole library can be sent to a friend or coach in one .zip.</li>
+</ul>
+</li>
+<li>Private by design: while you play, SpotShot only takes screenshots and opens the lobby of the chosen table.<ul>
+<li>Nothing is analysed, and the spot library stays unavailable, until every poker client is closed.</li>
+<li>No account needed, no player names in the hand setup files, and your captures never leave your PC.</li>
+<li>SpotShot goes online only to check for updates and for its periodic access check.</li>
+</ul>
+</li>
+<li>Works with GGPoker, PokerStars, PartyPoker, 888poker, ACR, Winamax, WPT Global, CoinPoker, iPoker (Red Star), PokerDom, Chico and QQPK.</li>
+</ul>
+</div></div></div></article></div></section><section class="sec wrap freesec" id="free"><div class="rv"><svg class="app-mark mark" viewBox="0 0 1024 1024" aria-hidden="true" fill="none"><rect x="5" y="5" width="1014" height="1014" rx="64" fill="var(--logo-tile)"></rect><g stroke="var(--logo-ink)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"><path d="M102 234V117h117M805 117h117v117M102 789v117h117M805 906h117V789"></path></g><ellipse cx="512" cy="512" rx="433" ry="235" fill="var(--logo-ink)"></ellipse></svg><div><h2>SpotShot is in free public beta</h2><p class="lead">Join the Discord to report bugs and suggest what should come next.</p><div class="cta"><a href="/download/?start" class="cbtn" data-download>Download for Windows</a><a class="cbtn ghost" href="https://discord.gg/jgjeKYsAnS" target="_blank" rel="noopener">Join the Discord</a></div></div></div></section></main><footer class="ft"><div class="wrap"><b>SpotShot<sup class="beta">beta</sup></b><nav aria-label="Footer"><a href="/features/">More features</a><a href="/faq/">FAQ</a><a href="/import/">Import</a><a href="/changelog/">Patch notes</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/ru/changelog/" hreflang="ru" lang="ru" data-set-lang="ru">Русский</a></nav></div></footer><script type="module">var e=document.documentElement,t={get:e=>{try{return localStorage.getItem(e)}catch{return null}},set:(e,t)=>{try{localStorage.setItem(e,t)}catch{}}},n=window.__spotshotApplyTheme,r=document.querySelector(`[data-header]`);if(r){requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.remove(`first`)));let e=()=>r.classList.toggle(`stuck`,window.scrollY>8);window.addEventListener(`scroll`,e,{passive:!0}),e()}var i=document.querySelector(`[data-prefs]`),a=document.querySelector(`[data-gear]`),o=e=>{i?.classList.toggle(`open`,e),a?.setAttribute(`aria-expanded`,String(e))};a?.addEventListener(`click`,()=>o(!i?.classList.contains(`open`))),document.addEventListener(`click`,e=>{i&&!i.contains(e.target)&&o(!1)}),i?.addEventListener(`focusout`,e=>{i.contains(e.relatedTarget)||o(!1)});var s=()=>{document.querySelectorAll(`[data-set-theme]`).forEach(t=>t.setAttribute(`aria-pressed`,String(t.dataset.setTheme===e.dataset.theme)));let t=document.querySelector(`[data-theme-color]`);t&&(t.content=getComputedStyle(e).getPropertyValue(`--bg`).trim()||`#0f0f10`)};document.querySelectorAll(`[data-set-theme]`).forEach(e=>e.addEventListener(`click`,()=>{t.set(`spotshot.theme`,e.dataset.setTheme===`light`?`light`:`dark`),n?.(),s()})),s(),window.matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>requestAnimationFrame(s)),document.querySelectorAll(`[data-set-lang]`).forEach(e=>e.addEventListener(`click`,()=>t.set(`spotshot.lang`,e.dataset.setLang??`en`)));var c=document.querySelector(`[data-menu]`),l=e=>{r?.classList.toggle(`open`,e),c?.setAttribute(`aria-expanded`,String(e))};c?.addEventListener(`click`,()=>l(!r?.classList.contains(`open`))),r?.querySelector(`nav`)?.addEventListener(`click`,e=>{e.target.closest(`a`)&&l(!1)}),window.addEventListener(`keydown`,e=>{e.key===`Escape`&&(r?.classList.contains(`open`)?c?.focus():i?.classList.contains(`open`)&&a?.focus(),l(!1),o(!1))}),window.matchMedia(`(min-width: 981px)`).addEventListener(`change`,e=>e.matches&&l(!1));var u=document.querySelector(`[data-cta]`);r&&u&&!r.hasAttribute(`data-hold-dl`)&&new IntersectionObserver(([e])=>r.classList.toggle(`show-dl`,!e.isIntersecting),{rootMargin:`-68px 0px 0px 0px`}).observe(u);var d=new IntersectionObserver(e=>{for(let t of e)t.isIntersecting&&(t.target.classList.add(`is-in`,`in`),d.unobserve(t.target))},{rootMargin:`0px 0px -8% 0px`,threshold:.01});document.querySelectorAll(`[data-logo], .rv`).forEach(e=>d.observe(e)),requestAnimationFrame(()=>{document.querySelectorAll(`[data-logo], .rv`).forEach(e=>{let t=e.getBoundingClientRect();t.top<window.innerHeight*.95&&t.bottom>0&&e.classList.add(`is-in`,`in`)})});</script></body></html><script type="module" src="/_astro/ChangelogPage.astro_astro_type_script_index_0_lang.K4JdaCBv.js"></script>
